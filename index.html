@@ -925,13 +925,22 @@ async function loadReviews(h){
   try{var last=Number(localStorage.getItem("hf_avis_ts")||0);if(Date.now()-last<60000)return say("Merci, patientez une minute avant d’envoyer un autre avis.",true)}catch(_){}
   btn.disabled=true;say("Envoi en cours…");
   try{
-   var res=await fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({author:name,rating:Number(r.value),comment:comment,website:document.getElementById("avhp").value})});
-   if(!res.ok){var j={};try{j=await res.json()}catch(_){}throw new Error(j.message||"Erreur")}
+   if(document.getElementById("avhp").value){f.reset();say("Merci pour votre avis !");btn.disabled=false;return}
+   var h={apikey:SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"};
+   if(SB_KEY.indexOf("eyJ")===0)h.Authorization="Bearer "+SB_KEY;
+   var res=await fetch(SB_URL+"/rest/v1/reviews",{method:"POST",headers:h,
+    body:JSON.stringify({author:name.slice(0,60),rating:Number(r.value),comment:comment.slice(0,500)})});
+   if(!res.ok){var tt="";try{tt=await res.text()}catch(_){}console.error("Avis:",res.status,tt);var er=new Error("http");er.status=res.status;er.detail=tt;throw er}
    try{localStorage.setItem("hf_avis_ts",String(Date.now()))}catch(_){}
    f.reset();document.getElementById("avcount").textContent="0";
    say("Merci pour votre avis ! Il apparaît dans « Avis de nos clients » sur la page d’accueil.");
-  }catch(err){say("Impossible d’envoyer votre avis pour le moment. Réessayez plus tard.",true)}
+  }catch(err){
+   var m="Impossible d’envoyer votre avis pour le moment. Réessayez plus tard.";
+   if(err&&err.status===404)m="Erreur : la table « reviews » est introuvable. Exécutez supabase_setup.sql dans Supabase.";
+   else if(err&&(err.status===401||err.status===403))m="Erreur : envoi non autorisé. Exécutez supabase_setup.sql dans Supabase (règle « Public ajoute un avis »).";
+   else if(err&&err.status===400)m="Erreur : avis refusé (vérifiez nom, note et texte).";
+   say(m,true);
+  }
   btn.disabled=false;
  });
 })();
