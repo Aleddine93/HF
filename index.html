@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HF Électrique – Luminaires &amp; Éclairage intérieur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--surface:#141414;--line:#2a2418;--text:#f4efe4;--muted:#a79f8c;--gold:#d4af37;--gold2:#f0d77a;--on-gold:#0a0a0a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a}}
+:root[data-theme="dark"]{--bg:#0a0a0a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:var(--on-gold);padding:13px 26px;border-radius:999px;font-weight:600;cursor:pointer;font-size:15px;transition:.2s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.ghost:hover{background:var(--gold);color:var(--on-gold)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgba(10,10,10,.92);z-index:19}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:inline-flex;background:linear-gradient(90deg,#c2ac65,#7a5f34);border-radius:10px;padding:5px 10px}.logo img{height:38px;width:auto;display:block;border-radius:4px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--muted)}
+nav a:hover{color:var(--gold)}
+.cartbtn{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 16px;cursor:pointer;font:500 14px Inter,sans-serif}
+.cartbtn b{background:var(--gold);color:var(--on-gold);border-radius:999px;padding:1px 8px;margin-left:6px;font-size:12px}
+.hero{padding:90px 0 80px;background:radial-gradient(ellipse at 75% 40%,rgba(212,175,55,.22),transparent 55%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(38px,6vw,68px);margin:14px 0 18px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);max-width:480px;margin:0 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:70px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.head h2{font-size:clamp(28px,4vw,40px)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:none;border:1px solid var(--line);color:var(--muted);padding:8px 18px;border-radius:999px;cursor:pointer;font:500 14px Inter,sans-serif}
+.chip.on,.chip:hover{border-color:var(--gold);color:var(--gold)}
+.chip.on{background:rgba(212,175,55,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
+.card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.img{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(212,175,55,.25),transparent 60%),#0f0f0f;position:relative}
+.img svg{width:55%;height:auto}
+.tag{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--on-gold);font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px}
+.info{padding:16px 18px 20px}
+.info small{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.info h3{font-size:19px;margin:4px 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{color:var(--gold);font-weight:600;font-size:18px}
+.price s{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
+.add{background:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:7px 16px;cursor:pointer;font:600 13px Inter,sans-serif}
+.add:hover{background:var(--gold);color:var(--on-gold)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cat{border:1px solid var(--line);border-radius:16px;padding:34px 26px;background:linear-gradient(160deg,#1a1608,#0e0e0e);transition:.25s;cursor:pointer}
+.cat:hover{border-color:var(--gold)}
+.cat h3{font-size:24px;color:var(--gold)}
+.cat p{color:var(--muted);margin:8px 0 0;font-size:14px}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.feats div{padding:24px 12px;border-top:2px solid var(--gold)}
+.feats b{display:block;margin-bottom:4px}
+.feats span{color:var(--muted);font-size:14px}
+.news{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:54px 28px;text-align:center}
+.news form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.news input{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:13px 20px;border-radius:999px;min-width:260px;font:inherit}
+.news input:focus{outline:none;border-color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--surface);border-left:1px solid var(--gold);z-index:40;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px))}
+#drawer.open{transform:none}
+#veil{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;opacity:0;pointer-events:none;transition:.3s}
+#veil.open{opacity:1;pointer-events:auto}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.dh h3{font-size:24px;color:var(--gold)}
+.x{background:none;border:0;color:var(--text);font-size:28px;cursor:pointer;line-height:1}
+#items{flex:1;overflow:auto}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.it b{display:block;font-weight:500}
+.it small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:18px;margin:16px 0}
+.total b{color:var(--gold)}
+.cf{display:grid;gap:8px;margin-top:12px}
+.cf input,.cf textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:12px;font:inherit;font-size:14px;width:100%;resize:none}
+.cf input:focus,.cf textarea:focus{outline:none;border-color:var(--gold)}
+#ordmsg{color:var(--gold);font-size:13px;min-height:18px;margin:10px 0 0;line-height:1.4}
+.empty{color:var(--muted);text-align:center;margin-top:40px}
+@media(max-width:820px){nav ul{display:none}.hero .wrap{grid-template-columns:1fr}.cats,.feats{grid-template-columns:1fr 1fr}.hero{padding:50px 0}}
+@media(max-width:520px){.cats,.feats{grid-template-columns:1fr}}
+.img img{width:100%;height:100%;object-fit:cover;display:block}.desc{color:var(--muted);font-size:13px;margin:6px 0 10px}
+
+/* ===== Administration (vue séparée, accessible via /admin) ===== */
+#adminView{display:none;--bad:#e5736a;min-height:100vh}
+body.is-admin>header,body.is-admin>main,body.is-admin>footer,body.is-admin>#veil,body.is-admin>#drawer{display:none!important}
+body.is-admin #adminView{display:block}
+#adminView [hidden]{display:none!important}
+#adminView *{box-sizing:border-box}
+#adminView{font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--text)}
+#adminView h1,#adminView h2{font-family:'Playfair Display',Georgia,serif;margin:0}
+#adminView .bo-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+#adminView .bo-top h1{font-size:22px;color:var(--gold)}
+#adminView .bo-top .bo-btns{display:flex;gap:8px;flex-wrap:wrap}
+#adminView .bo-wrap{max-width:1100px;margin:0 auto;padding:20px}
+#adminView .bo-grid{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start}
+@media(max-width:860px){#adminView .bo-grid{grid-template-columns:1fr}}
+#adminView .bo-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+#adminView .bo-card h2{font-size:20px;margin-bottom:14px}
+#adminView label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+#adminView input,#adminView textarea{width:100%;background:#0f0f0f;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px;font:inherit}
+#adminView input:focus,#adminView textarea:focus,#adminView button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#adminView textarea{min-height:90px;resize:vertical}
+#adminView .bo-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#adminView .bo-chk{display:flex;gap:8px;align-items:center;margin-top:14px;color:var(--text);font-size:14px}
+#adminView .bo-chk input{width:auto}
+#adminView button{font:inherit;cursor:pointer;border-radius:999px;padding:10px 20px;border:1px solid var(--gold);background:var(--gold);color:#0a0a0a;font-weight:600}
+#adminView button:hover{background:var(--gold2)}
+#adminView button:disabled{opacity:.5;cursor:wait}
+#adminView button.bo-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+#adminView button.bo-ghost:hover{border-color:var(--gold);background:transparent}
+#adminView button.bo-sm{padding:5px 12px;font-size:13px}
+#adminView button.bo-del{color:var(--bad);border-color:#4a2623}
+#adminView .bo-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+#adminView #bo-msg,#adminView #bo-lmsg,#adminView #bo-cmsg{margin:12px 0 0;min-height:20px;font-size:14px;color:var(--gold2)}
+#adminView .bo-bad{color:var(--bad)!important}
+#adminView #bo-prev{display:none;width:100px;height:100px;object-fit:cover;border-radius:10px;margin-top:8px;border:1px solid var(--line)}
+#adminView .bo-login{max-width:380px;margin:12vh auto 0}
+#adminView .bo-item{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+#adminView .bo-item:last-child{border:0}
+#adminView .bo-item img,#adminView .bo-item .bo-ph{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:#0f0f0f;border:1px solid var(--line)}
+#adminView .bo-meta{flex:1;min-width:0}
+#adminView .bo-item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#adminView .bo-item small{color:var(--muted)}
+#adminView .bo-off{color:var(--bad)}
+#adminView .bo-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#adminView .bo-tabs{display:flex;gap:8px;max-width:1100px;margin:0 auto;padding:16px 20px 0}
+#adminView button.bo-ghost.on{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.12)}
+#adminView select{width:100%;background:#0f0f0f;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px;font:inherit}
+#adminView select:focus{outline:2px solid var(--gold);outline-offset:1px}
+#adminView .bo-hint{margin:6px 0 0;font-size:12px;color:var(--muted)}
+#adminView button.bo-link{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;font-size:12px;font-weight:500}
+#adminView button.bo-link:hover{background:none;color:var(--gold2)}
+#adminView .bo-item small.bo-desc{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== Hero : panneau d'affichage (billboard) ===== */
+.heroart{display:grid;justify-items:center;align-items:center}
+.heroart>svg{width:100%}
+#billboard{max-width:460px;cursor:pointer;overflow:visible;-webkit-tap-highlight-color:transparent}
+#billboard:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:8px}
+#billboard .bbcone{animation:bbpulse 3.2s ease-in-out infinite;transform-origin:50% 0}
+#billboard .bbcone:nth-of-type(2){animation-delay:.5s}#billboard .bbcone:nth-of-type(3){animation-delay:1s}
+@keyframes bbpulse{0%,100%{opacity:.55}50%{opacity:1}}
+#billboard .bbdot{fill:#5a4a1c;transition:fill .3s}#billboard .bbdot.on{fill:#d4af37}
+@media (prefers-reduced-motion:reduce){#billboard .bbcone{animation:none}}
+/* ===== Produits phares : Cover Flow ===== */
+.cf-stage{--cw:clamp(230px,24vw,290px);position:relative;perspective:1500px;overflow:hidden;touch-action:pan-y;cursor:grab;outline:none;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);user-select:none;-webkit-user-select:none}
+.cf-stage.drag{cursor:grabbing}
+.cf-stage:focus-visible{box-shadow:0 0 0 2px var(--gold) inset;border-radius:16px}
+.cf-stage .card{position:absolute;top:24px;left:50%;width:var(--cw);margin-left:calc(var(--cw) / -2);display:flex;flex-direction:column;will-change:transform,opacity;
+transition:border-color .25s,box-shadow .35s;box-shadow:0 22px 40px -22px rgba(0,0,0,.9);cursor:pointer;backface-visibility:hidden}
+.cf-stage .card:hover{transform:none}
+.cf-stage .card .info{flex:1;display:flex;flex-direction:column}
+.cf-stage .card .row{margin-top:auto}
+.cf-stage .card.is-active{border-color:var(--gold);box-shadow:0 34px 60px -24px rgba(212,175,55,.38),0 0 0 1px rgba(212,175,55,.25);cursor:default}
+.cf-stage img{-webkit-user-drag:none;pointer-events:none}
+.cf-ctrl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:4px}
+.cf-ctrl[hidden]{display:none}
+.cf-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold);cursor:pointer;font:400 24px/1 Inter,sans-serif;padding:0 0 3px;transition:.2s}
+.cf-btn:hover:not(:disabled){background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.cf-btn:disabled{opacity:.3;cursor:default}
+.cf-count{color:var(--muted);font-size:14px;min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.cf-stage{--cw:min(64vw,250px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
+
+
+#adminView #bo-hmsg{margin:12px 0 0;min-height:20px;font-size:14px;color:var(--gold2)}
+
+
+/* ===== Accueil : produits + avis clients (carrousel) ===== */
+.hp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.hp-more{text-align:center;margin-top:30px}
+.rv-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none;outline:none}
+.rv-track::-webkit-scrollbar{display:none}
+.rv-track:focus-visible{box-shadow:0 0 0 2px var(--gold) inset;border-radius:16px}
+.rv-card{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.rv-stars{color:var(--gold);letter-spacing:3px;font-size:16px;line-height:1}
+.rv-stars i{color:#4a3f1c;font-style:normal}
+.rv-text{margin:0;color:var(--text);font-size:15px;line-height:1.65;flex:1;overflow-wrap:anywhere}
+.rv-by{display:flex;align-items:center;gap:12px}
+.rv-av{width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;font-weight:700;flex:none}
+.rv-by b{display:block;font-size:14px}
+.rv-by small{color:var(--muted);font-size:12px}
+.rv-ctrl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:18px}
+.rv-ctrl[hidden]{display:none}
+.rv-dots{display:flex;gap:10px;align-items:center}
+.rv-dot{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#5a4a1c;cursor:pointer;transition:.2s}
+.rv-dot.on{background:var(--gold);transform:scale(1.25)}
+@media(max-width:980px){.rv-card{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:620px){.rv-card{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.rv-track{scroll-behavior:auto}}
+/* ===== Contact : formulaire d'avis ===== */
+.av-box{margin-top:60px;scroll-margin-top:90px}
+.av-form{display:grid;gap:14px;max-width:640px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
+.av-form p.av-intro{margin:0;color:var(--muted);font-size:14px}
+.av-form input[type=text],.av-form textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:12px;font:inherit;font-size:15px;width:100%;box-sizing:border-box;resize:vertical}
+.av-form input[type=text]:focus,.av-form textarea:focus{outline:none;border-color:var(--gold)}
+.av-rate{border:0;margin:0;padding:0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.av-rate legend{float:left;padding:0;margin-right:14px;font-size:14px;color:var(--muted);line-height:34px}
+.av-stars{display:inline-flex;flex-direction:row-reverse}
+.av-stars input{position:absolute;opacity:0;width:1px;height:1px}
+.av-stars label{font-size:32px;line-height:1;cursor:pointer;color:#4a3f1c;padding:0 2px;transition:color .15s,transform .15s}
+.av-stars label:hover,.av-stars label:hover~label,.av-stars input:checked~label{color:var(--gold)}
+.av-stars label:hover{transform:scale(1.12)}
+.av-stars input:focus-visible+label{outline:2px solid var(--gold);border-radius:6px}
+.av-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.av-count{text-align:right;color:var(--muted);font-size:12px;margin-top:-8px}
+.av-form .btn{justify-self:start}
+.av-form .btn[disabled]{opacity:.6;cursor:default}
+#avmsg{margin:0;min-height:20px;font-size:14px;color:var(--gold2)}
+#avmsg.bad{color:#ff8a80}
+.rv-add{margin-top:6px}
+
+#adminView #bo-rmsg{margin:12px 0 0;min-height:20px;font-size:14px;color:var(--gold2)}
+#adminView .bo-stars{color:var(--gold);letter-spacing:2px}
+#adminView .bo-item small.bo-wrapt{display:block;white-space:normal;margin-top:2px}
+
+/* pages: only the current page's blocks are shown */
+body:not(.is-admin)[data-page="home"] [data-pg]:not([data-pg="home"]),
+body:not(.is-admin)[data-page="shop"] [data-pg]:not([data-pg="shop"]),
+body:not(.is-admin)[data-page="collections"] [data-pg]:not([data-pg="collections"]),
+body:not(.is-admin)[data-page="contact"] [data-pg]:not([data-pg="contact"]){display:none!important}
+nav a.on{color:var(--gold)}
+main{min-height:60vh}
+</style>
+</head>
+<body data-page="home">
+<script>
+/* Diagnostic admin : affiche l'erreur à l'écran au lieu d'une page noire */
+(function(){
+ function adm(){return /^\/admin\/?$/.test(location.pathname)||location.hash==="#admin"}
+ function banner(t){
+  if(!adm())return;
+  var b=document.getElementById("hf-diag");
+  if(!b){b=document.createElement("div");b.id="hf-diag";b.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99999;background:#7a1f1a;color:#fff;font:14px/1.4 sans-serif;padding:12px 16px;white-space:pre-wrap";document.body.appendChild(b)}
+  b.textContent+=(b.textContent?"\n":"")+t;
+ }
+ window.hfDiag=banner;
+ window.addEventListener("error",function(e){banner("Erreur : "+(e.message||"inconnue")+(e.lineno?" (ligne "+e.lineno+")":""))});
+ window.addEventListener("unhandledrejection",function(e){banner("Erreur : "+((e.reason&&e.reason.message)||e.reason))});
+ setTimeout(function(){
+  if(!adm())return;
+  var l=document.getElementById("bo-login"),a=document.getElementById("bo-app");
+  if(!document.body.classList.contains("is-admin"))banner("L\u2019administration ne s\u2019est pas lancée (erreur de script).");
+  else if(l&&a&&l.hidden&&a.hidden)banner("L\u2019administration n\u2019a rien à afficher (ni connexion, ni application).");
+ },4000);
+})();
+</script>
+<header><div class="wrap nav">
+<a class="logo" href="index.html" aria-label="HF Électrique"><img src="data:image/jpeg;base64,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" alt="HF Électrique"></a>
+<nav><ul><li><a href="index.html" data-nav="home" class="on">Accueil</a></li><li><a href="boutique.html" data-nav="shop">Boutique</a></li><li><a href="contact.html" data-nav="contact">Contact</a></li></ul></nav>
+<button class="cartbtn" id="openCart" aria-label="Ouvrir le panier">Panier<b id="count">0</b></button>
+</div></header>
+
+<main id="top">
+<div class="hero" data-pg="home"><div class="wrap">
+<div>
+<span class="eyebrow">Nouvelle collection 2026</span>
+<h1>Une lumière qui fait <span>rayonner</span> chaque pièce</h1>
+<p>Suspensions, lampes et lustres artisanaux en laiton et noir mat. Conçus pour transformer votre espace en lieu d’exception.</p>
+<div class="cta"><a class="btn" href="boutique.html#shop">Acheter</a><a class="btn ghost" href="boutique.html#collections">Collections</a></div>
+</div>
+<div class="heroart">
+<svg id="billboard" viewBox="0 0 300 340" role="group" aria-label="Produits à la une" tabindex="0" style="display:none">
+<defs>
+<radialGradient id="bbg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f0d77a" stop-opacity=".45"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></radialGradient>
+<radialGradient id="bbglow" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d4af37" stop-opacity=".30"/><stop offset="1" stop-color="#0f0f0f" stop-opacity="1"/></radialGradient>
+<linearGradient id="bbm" x1="0" x2="1"><stop offset="0" stop-color="#a8861f"/><stop offset=".5" stop-color="#f0d77a"/><stop offset="1" stop-color="#a8861f"/></linearGradient>
+<linearGradient id="bbshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".78"/><stop offset="1" stop-color="#000" stop-opacity=".92"/></linearGradient>
+<linearGradient id="bbtop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="bbsheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="bbcone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d77a" stop-opacity=".5"/><stop offset="1" stop-color="#f0d77a" stop-opacity="0"/></linearGradient>
+<g id="bbA"></g><g id="bbB"></g>
+<g id="bbclips"></g>
+</defs>
+<circle cx="150" cy="170" r="150" fill="url(#bbg)"/>
+<rect x="74" y="266" width="9" height="74" fill="url(#bbm)"/><rect x="217" y="266" width="9" height="74" fill="url(#bbm)"/>
+<rect x="66" y="330" width="25" height="5" rx="2" fill="#a8861f"/><rect x="209" y="330" width="25" height="5" rx="2" fill="#a8861f"/>
+<rect x="14" y="40" width="272" height="232" rx="7" fill="#1a1608" stroke="#d4af37" stroke-width="2"/>
+<rect x="24" y="50" width="252" height="202" fill="#0b0b0b"/>
+<g id="bbStrips"></g>
+<g id="bbSeps" pointer-events="none"></g>
+<rect x="24" y="50" width="252" height="202" fill="url(#bbsheen)" pointer-events="none"/>
+<rect x="24" y="50" width="252" height="202" fill="none" stroke="#000" stroke-opacity=".6"/>
+<g id="bbDots"></g>
+<g>
+<line x1="62" y1="40" x2="62" y2="30" stroke="#a8861f" stroke-width="2"/><line x1="150" y1="40" x2="150" y2="30" stroke="#a8861f" stroke-width="2"/><line x1="238" y1="40" x2="238" y2="30" stroke="#a8861f" stroke-width="2"/>
+<path d="M50 30 Q62 14 74 30Z" fill="url(#bbm)"/><path d="M138 30 Q150 14 162 30Z" fill="url(#bbm)"/><path d="M226 30 Q238 14 250 30Z" fill="url(#bbm)"/>
+<polygon class="bbcone" points="54,31 70,31 92,46 32,46" fill="url(#bbcone)" pointer-events="none"/>
+<polygon class="bbcone" points="142,31 158,31 180,46 120,46" fill="url(#bbcone)" pointer-events="none"/>
+<polygon class="bbcone" points="230,31 246,31 268,46 208,46" fill="url(#bbcone)" pointer-events="none"/>
+</g>
+</svg>
+<svg id="heroArt" viewBox="0 0 300 340" role="img" aria-label="Illustration d’une suspension dorée">
+<defs><radialGradient id="g" cx="50%" cy="55%" r="50%"><stop offset="0" stop-color="#f0d77a" stop-opacity=".9"/><stop offset="1" stop-color="#d4af37" stop-opacity="0"/></radialGradient>
+<linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#a8861f"/><stop offset=".5" stop-color="#f0d77a"/><stop offset="1" stop-color="#a8861f"/></linearGradient></defs>
+<circle cx="150" cy="210" r="140" fill="url(#g)"/>
+<line x1="150" y1="0" x2="150" y2="110" stroke="#d4af37" stroke-width="3"/>
+<path d="M70 200 Q70 110 150 110 Q230 110 230 200 Z" fill="url(#m)"/>
+<ellipse cx="150" cy="200" rx="80" ry="12" fill="#f0d77a"/>
+<circle cx="150" cy="222" r="22" fill="#fff6cf"/>
+</svg>
+</div>
+</div></div>
+
+<section id="collections" data-pg="shop"><div class="wrap">
+<div class="head"><h2>Nos collections</h2></div>
+<div class="cats" id="cats">
+<div class="cat" data-cat="Suspensions"><h3>Suspensions</h3><p>Des luminaires forts pour salles à manger et cuisines.</p></div>
+<div class="cat" data-cat="Lampes de table"><h3>Lampes de table</h3><p>Une lumière douce et chaleureuse pour bureaux et chevets.</p></div>
+<div class="cat" data-cat="Lampadaires"><h3>Lampadaires</h3><p>Une hauteur élégante pour vos espaces de vie.</p></div>
+</div></div></section>
+
+<section id="shop" data-pg="shop" style="padding-top:20px"><div class="wrap">
+<div class="head"><h2>Produits phares</h2>
+<div class="filters" id="filters"></div></div>
+<div id="grid"></div>
+<div class="cf-ctrl" id="cfctrl" hidden>
+<button type="button" class="cf-btn" id="cfprev" aria-label="Produit précédent">&#8249;</button>
+<span class="cf-count" id="cfcount" aria-live="polite"></span>
+<button type="button" class="cf-btn" id="cfnext" aria-label="Produit suivant">&#8250;</button>
+</div>
+</div></section>
+
+<section id="home-products" data-pg="home" style="padding-top:20px" hidden><div class="wrap">
+<div class="head"><h2>Nos produits</h2></div>
+<div class="hp-grid" id="hpgrid"></div>
+<div class="hp-more"><a class="btn ghost" href="boutique.html#shop">Voir toute la boutique</a></div>
+</div></section>
+
+<section id="reviews" data-pg="home" style="padding-top:20px" hidden><div class="wrap">
+<div class="head"><h2>Avis de nos clients</h2><a class="btn ghost rv-add" href="contact.html#avis">Laisser un avis</a></div>
+<div class="rv-track" id="rvtrack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Avis clients"></div>
+<div class="rv-ctrl" id="rvctrl" hidden>
+<button type="button" class="cf-btn" id="rvprev" aria-label="Avis précédent">&#8249;</button>
+<div class="rv-dots" id="rvdots"></div>
+<button type="button" class="cf-btn" id="rvnext" aria-label="Avis suivant">&#8250;</button>
+</div>
+</div></section>
+
+<section id="contact" data-pg="contact" style="padding-top:50px"><div class="wrap">
+<div class="head"><h2>Contactez-nous</h2></div>
+<div class="news" style="padding:44px 28px;margin-top:0">
+<span class="eyebrow">Notre showroom</span>
+<h2 style="font-size:34px;margin-top:10px">Venez nous rendre visite</h2>
+<p style="color:var(--muted);max-width:480px;margin:14px auto 22px">Découvrez nos luminaires en magasin et laissez-nous vous conseiller.</p>
+<a class="btn" href="https://maps.app.goo.gl/FfHoM6DzauievWBm8" target="_blank" rel="noopener">📍 Voir sur Google Maps</a>
+</div>
+<div style="margin-top:30px"></div>
+<div class="cats">
+<div class="cat" style="cursor:default"><h3>📞 Téléphone</h3><p><a href="tel:+21624283908" style="color:var(--text)">24 283 908</a> / <a href="tel:+21651802610" style="color:var(--text)">51 802 610</a></p></div>
+<div class="cat" style="cursor:default"><h3>✉️ E-mail</h3><p><a href="mailto:hfelectrique@gmail.com" style="color:var(--text)">hfelectrique@gmail.com</a></p></div>
+<div class="cat" style="cursor:default"><h3>📍 Adresse</h3><p>Avenue De Tunis, Kélibia, Tunisia, 8090</p></div>
+<div class="cat" style="cursor:default"><h3>🕒 Horaires</h3><p>Mercredi : 07:00–20:00<br>Jeudi : 07:00–20:00<br>Vendredi : 07:00–20:00<br>Samedi : 07:00–20:00<br>Dimanche : 07:00–20:00<br>Lundi : 07:00–20:00<br>Mardi : 07:00–20:00</p></div>
+</div>
+<div class="av-box" id="avis">
+<div class="head" style="justify-content:center;text-align:center"><h2>Donnez votre avis</h2></div>
+<form id="avform" class="av-form" novalidate>
+<p class="av-intro">Vous avez acheté chez HF Électrique ? Partagez votre expérience : votre avis sera affiché dans « Avis de nos clients » sur la page d’accueil.</p>
+<input type="text" id="avname" maxlength="60" placeholder="Votre nom *" autocomplete="name" aria-label="Votre nom">
+<fieldset class="av-rate"><legend>Votre note *</legend>
+<div class="av-stars" id="avstars">
+<input type="radio" name="avrate" id="avr5" value="5"><label for="avr5" title="5 étoiles" aria-label="5 étoiles">&#9733;</label>
+<input type="radio" name="avrate" id="avr4" value="4"><label for="avr4" title="4 étoiles" aria-label="4 étoiles">&#9733;</label>
+<input type="radio" name="avrate" id="avr3" value="3"><label for="avr3" title="3 étoiles" aria-label="3 étoiles">&#9733;</label>
+<input type="radio" name="avrate" id="avr2" value="2"><label for="avr2" title="2 étoiles" aria-label="2 étoiles">&#9733;</label>
+<input type="radio" name="avrate" id="avr1" value="1"><label for="avr1" title="1 étoile" aria-label="1 étoile">&#9733;</label>
+</div></fieldset>
+<textarea id="avtext" rows="5" maxlength="500" placeholder="Votre avis *" aria-label="Votre avis"></textarea>
+<div class="av-count"><span id="avcount">0</span>/500</div>
+<input type="text" id="avhp" class="av-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit" id="avsend">Envoyer mon avis</button>
+<p id="avmsg" role="status" aria-live="polite"></p>
+</form>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span class="logo"><img src="data:image/jpeg;base64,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" alt="HF Électrique" style="height:30px"></span><span><a href="contact.html" style="color:var(--gold)">📍 Contact &amp; localisation</a> · © 2026 HF Électrique. Boutique de démonstration.</span></div></footer>
+
+<div id="veil"></div>
+<aside id="drawer" aria-label="Panier">
+<div class="dh"><h3>Votre panier</h3><button class="x" id="closeCart" aria-label="Fermer le panier">×</button></div>
+<div id="items"></div>
+<div class="cf">
+<input id="cname" placeholder="Nom complet *" autocomplete="name" aria-label="Nom complet">
+<input id="cphone" type="tel" placeholder="Téléphone *" autocomplete="tel" aria-label="Téléphone">
+<textarea id="caddr" rows="2" placeholder="Adresse de livraison *" autocomplete="street-address" aria-label="Adresse de livraison"></textarea>
+</div>
+<div class="total"><span>Total</span><b id="total">0 TND</b></div>
+<button class="btn" id="checkout">Commander</button>
+<p id="ordmsg" role="status"></p>
+</aside>
+
+
+<!-- ===== Administration : vue séparée de la boutique (accès : votre-site/admin) ===== -->
+<div id="adminView" aria-label="Administration">
+
+<section id="bo-login" class="bo-login bo-card" hidden>
+  <h2>Administration</h2>
+  <form id="bo-loginForm">
+    <label for="bo-email">Identifiant</label>
+    <input id="bo-email" type="text" autocomplete="username" autocapitalize="none" required>
+    <label for="bo-pass">Mot de passe</label>
+    <input id="bo-pass" type="password" autocomplete="current-password" required>
+    <div class="bo-row"><button type="submit">Se connecter</button><button type="button" class="bo-ghost" id="bo-back1">← Boutique</button></div>
+    <p id="bo-lmsg" class="bo-bad" role="alert"></p>
+  </form>
+</section>
+
+<div id="bo-app" hidden>
+  <div class="bo-top"><h1>HF Électrique · Administration</h1>
+    <div class="bo-btns"><button class="bo-ghost bo-sm" id="bo-back2">← Retour à la boutique</button><button class="bo-ghost bo-sm" id="bo-logout">Se déconnecter</button></div>
+  </div>
+  <div class="bo-tabs">
+    <button class="bo-ghost bo-sm on" id="bo-tabP" type="button">Produits</button>
+    <button class="bo-ghost bo-sm" id="bo-tabC" type="button">Collections</button>
+    <button class="bo-ghost bo-sm" id="bo-tabH" type="button">Bannière d’accueil</button>
+    <button class="bo-ghost bo-sm" id="bo-tabR" type="button">Avis clients</button>
+  </div>
+  <div class="bo-wrap bo-grid" id="bo-panelP">
+    <section class="bo-card">
+      <h2 id="bo-ftitle">Ajouter un produit</h2>
+      <form id="bo-pform">
+        <label for="bo-name">Nom</label>
+        <input id="bo-name" maxlength="120" required>
+        <label for="bo-desc">Description</label>
+        <textarea id="bo-desc" maxlength="1000"></textarea>
+        <div class="bo-two">
+          <div><label for="bo-price">Prix (TND)</label><input id="bo-price" inputmode="decimal" required></div>
+          <div><label for="bo-old">Ancien prix (facultatif)</label><input id="bo-old" inputmode="decimal"></div>
+        </div>
+        <div class="bo-two">
+          <div><label for="bo-cat">Collection</label><select id="bo-cat" required></select><p class="bo-hint"><button type="button" class="bo-link" id="bo-gocol">Gérer les collections</button></p></div>
+          <div><label for="bo-tag">Étiquette (facultatif)</label><input id="bo-tag" list="bo-tags" maxlength="30"><datalist id="bo-tags"><option value="Promo"><option value="Nouveau"></datalist></div>
+        </div>
+        <label for="bo-file">Photo</label>
+        <input id="bo-file" type="file" accept="image/*">
+        <img id="bo-prev" alt="Aperçu de la photo">
+        <label class="bo-chk"><input id="bo-active" type="checkbox" checked> Visible dans la boutique</label>
+        <div class="bo-row">
+          <button type="submit" id="bo-save">Ajouter le produit</button>
+          <button type="button" class="bo-ghost" id="bo-cancel" hidden>Annuler</button>
+        </div>
+        <p id="bo-msg" role="status"></p>
+      </form>
+    </section>
+    <section class="bo-card">
+      <h2>Produits (<span id="bo-count">0</span>)</h2>
+      <div id="bo-list"></div>
+    </section>
+  </div>
+
+  <div class="bo-wrap bo-grid" id="bo-panelC" hidden>
+    <section class="bo-card">
+      <h2 id="bo-cftitle">Ajouter une collection</h2>
+      <form id="bo-cform">
+        <label for="bo-cname">Nom</label>
+        <input id="bo-cname" maxlength="60" required>
+        <label for="bo-cdesc">Description (affichée sur la boutique)</label>
+        <textarea id="bo-cdesc" maxlength="300"></textarea>
+        <div class="bo-row">
+          <button type="submit" id="bo-csave">Ajouter la collection</button>
+          <button type="button" class="bo-ghost" id="bo-ccancel" hidden>Annuler</button>
+        </div>
+        <p id="bo-cmsg" role="status"></p>
+      </form>
+    </section>
+    <section class="bo-card">
+      <h2>Collections (<span id="bo-ccount">0</span>)</h2>
+      <div id="bo-clist"></div>
+    </section>
+  </div>
+  <div class="bo-wrap bo-grid" id="bo-panelR" hidden>
+    <section class="bo-card">
+      <h2>Ajouter un avis</h2>
+      <p class="bo-hint" style="margin:-6px 0 4px">Les avis apparaissent dans le carrousel de la page d’accueil.</p>
+      <form id="bo-rform">
+        <label for="bo-rname">Nom du client</label>
+        <input id="bo-rname" maxlength="60" required>
+        <label for="bo-rrate">Note</label>
+        <select id="bo-rrate"><option value="5">5 étoiles</option><option value="4">4 étoiles</option><option value="3">3 étoiles</option><option value="2">2 étoiles</option><option value="1">1 étoile</option></select>
+        <label for="bo-rtext">Avis</label>
+        <textarea id="bo-rtext" maxlength="500" required></textarea>
+        <div class="bo-row"><button type="submit" id="bo-rsave">Ajouter l’avis</button></div>
+        <p id="bo-rmsg" role="status"></p>
+      </form>
+    </section>
+    <section class="bo-card">
+      <h2>Avis (<span id="bo-rcount">0</span>)</h2>
+      <div id="bo-rlist"></div>
+    </section>
+  </div>
+  <div class="bo-wrap" id="bo-panelH" hidden>
+    <section class="bo-card" style="max-width:640px">
+      <h2>Bannière d’accueil (panneau d’affichage)</h2>
+      <p class="bo-hint" style="margin:-6px 0 4px">Les produits défilent dans le panneau en haut de la boutique. Enregistrez, puis rechargez la boutique pour voir le résultat.</p>
+      <form id="bo-hform">
+        <label class="bo-chk"><input id="bo-hen" type="checkbox" checked> Afficher le panneau d’affichage</label>
+        <label for="bo-hhead">Titre du panneau</label>
+        <input id="bo-hhead" maxlength="40" placeholder="À la une">
+        <div class="bo-two">
+          <div><label for="bo-hcol">Collection affichée</label><select id="bo-hcol"></select></div>
+          <div><label for="bo-hsort">Ordre des produits</label>
+            <select id="bo-hsort"><option value="new">Les plus récents</option><option value="price_asc">Prix croissant</option><option value="price_desc">Prix décroissant</option><option value="random">Aléatoire</option></select></div>
+        </div>
+        <div class="bo-two">
+          <div><label for="bo-hmax">Nombre de produits (1 à 12)</label><input id="bo-hmax" type="number" min="1" max="12" step="1" value="6"></div>
+          <div><label for="bo-hint">Durée par produit (secondes)</label><input id="bo-hint" type="number" min="2" max="30" step="0.5" value="4"></div>
+        </div>
+        <label for="bo-hanim">Animation</label>
+        <select id="bo-hanim"><option value="slats">Panneau rotatif (lamelles)</option><option value="slide">Défilement latéral</option><option value="fade">Fondu</option></select>
+        <label>Informations affichées</label>
+        <label class="bo-chk"><input id="bo-himg" type="checkbox" checked> Photo du produit</label>
+        <label class="bo-chk"><input id="bo-hcname" type="checkbox" checked> Nom de la collection</label>
+        <label class="bo-chk"><input id="bo-hprice" type="checkbox" checked> Prix</label>
+        <label class="bo-chk" style="margin-left:22px"><input id="bo-hold" type="checkbox" checked> Ancien prix barré (si promotion)</label>
+        <label class="bo-chk"><input id="bo-htag" type="checkbox" checked> Étiquette (Promo, Nouveau…)</label>
+        <div class="bo-row"><button type="submit" id="bo-hsave">Enregistrer</button></div>
+        <p id="bo-hmsg" role="status"></p>
+      </form>
+    </section>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ===== SUPABASE : collez ici votre URL et votre clé (clé "anon" / "publishable" uniquement) =====
+var SB_URL = "https://lusnwmssylfyrvqolrbo.supabase.co";   // ex. https://abcdxyz.supabase.co
+var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1c253bXNzeWxmeXJ2cW9scmJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxOTc5MTgsImV4cCI6MjExMTc3MzkxOH0.HPpx_BwvMMaJIIjbl0UbulXuUuPZmfla_ZyLrof44ps";
+// Ne mettez jamais la clé "service_role" ici.
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var P=[];
+var cart={},filter="Tous",C=[];
+function lamp(c){
+ if(c==="Suspensions")return '<svg viewBox="0 0 100 100"><line x1="50" y1="0" x2="50" y2="35" stroke="#d4af37" stroke-width="2"/><path d="M22 70 Q22 35 50 35 Q78 35 78 70Z" fill="#d4af37"/><circle cx="50" cy="74" r="7" fill="#fff6cf"/></svg>';
+ if(c==="Lampes de table")return '<svg viewBox="0 0 100 100"><path d="M30 50 L40 20 H60 L70 50Z" fill="#d4af37"/><rect x="47" y="50" width="6" height="32" fill="#a8861f"/><ellipse cx="50" cy="86" rx="18" ry="5" fill="#d4af37"/></svg>';
+ return '<svg viewBox="0 0 100 100"><path d="M34 22 L42 6 H58 L66 22Z" fill="#d4af37"/><rect x="48.5" y="22" width="3" height="66" fill="#a8861f"/><ellipse cx="50" cy="91" rx="16" ry="4" fill="#d4af37"/></svg>';
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return n.toLocaleString("fr-FR")+" TND"}
+function renderCats(){
+ var el=document.getElementById("cats");
+ el.innerHTML=C.map(function(c){return '<div class="cat" data-cat="'+esc(c.name)+'"><h3>'+esc(c.name)+'</h3>'+(c.description?'<p>'+esc(c.description)+'</p>':'')+'</div>'}).join("");
+ document.getElementById("collections").style.display=C.length?"":"none";
+}
+function renderFilters(){
+ var used=P.map(function(x){return x.c}).filter(function(c,i,a){return a.indexOf(c)===i});
+ var order=C.map(function(c){return c.name}).filter(function(n){return used.indexOf(n)>-1});
+ used.forEach(function(n){if(order.indexOf(n)<0)order.push(n)});
+ if(filter!=="Tous"&&order.indexOf(filter)<0)order.push(filter);
+ var cats=["Tous"].concat(order);
+ document.getElementById("filters").innerHTML=cats.map(function(c){return '<button class="chip'+(c===filter?' on':'')+'" data-f="'+esc(c)+'">'+esc(c)+'</button>'}).join("");
+}
+function renderGrid(){
+ var g=document.getElementById("grid");
+ var list=P.filter(function(x){return filter==="Tous"||x.c===filter});
+ if(!list.length&&P.length){cfOff();g.innerHTML='<p class="empty">Aucun produit dans cette collection pour le moment.</p>';return}
+ g.innerHTML='<div class="cf-stage" id="cfstage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Produits phares">'+list.map(function(x){
+  return '<article class="card"><div class="img">'+(x.t?'<span class="tag">'+esc(x.t)+'</span>':'')+(x.i?'<img src="'+esc(x.i)+'" alt="'+esc(x.n)+'" loading="lazy">':lamp(x.c))+'</div><div class="info"><small>'+esc(x.c)+'</small><h3>'+esc(x.n)+'</h3>'+(x.d?'<p class="desc">'+esc(x.d)+'</p>':'')+'<div class="row"><span class="price">'+money(x.p)+(x.o?'<s>'+money(x.o)+'</s>':'')+'</span><button class="add" data-id="'+x.id+'">Ajouter</button></div></div></article>';
+ }).join("")+'</div>';
+ cfInit(list.length);
+}
+function renderCart(){
+ var ids=Object.keys(cart),n=0,t=0;
+ var h=ids.map(function(id){var p=P.filter(function(x){return x.id==id})[0],q=cart[id];n+=q;t+=q*p.p;
+  return '<div class="it"><div><b>'+p.n+'</b><small>'+money(p.p)+'</small></div><div class="qty"><button data-m="'+id+'" aria-label="Moins">−</button>'+q+'<button data-a="'+id+'" aria-label="Plus">+</button></div></div>'}).join("");
+ document.getElementById("items").innerHTML=h||'<p class="empty">Votre panier est vide.</p>';
+ document.getElementById("count").textContent=n;
+ document.getElementById("total").textContent=money(t);
+}
+
+var SHOP_EMAIL="gritlialaeddine@gmail.com";
+// Local development URL. Replace with your deployed backend URL when the site is online.
+var ORDER_API_URL="/api/order";
+function pf(n){return n.toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g," ")+" TND"}
+function pad(n){return (n<10?"0":"")+n}
+function buildPDF(c,lines,total,ref,date){
+ var d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),y;
+ d.setFillColor(10,10,10);d.rect(0,0,210,30,"F");
+ d.setTextColor(212,175,55);d.setFont("helvetica","bold");d.setFontSize(22);d.text("HF Électrique",14,19);
+ d.setFontSize(11);d.setFont("helvetica","normal");d.text("Bon de commande",196,19,{align:"right"});
+ d.setTextColor(30,30,30);d.setFontSize(11);
+ d.setFont("helvetica","bold");d.text("Commande n° "+ref,14,42);
+ d.setFont("helvetica","normal");d.text("Date : "+date,14,49);
+ d.setFont("helvetica","bold");d.text("Client",14,61);
+ d.setFont("helvetica","normal");
+ d.text("Nom : "+c.name,14,68);d.text("Téléphone : "+c.phone,14,75);
+ var a=d.splitTextToSize("Adresse : "+c.addr,180);d.text(a,14,82);
+ y=82+a.length*5+8;
+ function head(){d.setFillColor(212,175,55);d.rect(14,y-5,182,8,"F");d.setTextColor(10,10,10);d.setFont("helvetica","bold");
+  d.text("Produit",16,y);d.text("Prix unitaire",120,y,{align:"right"});d.text("Qté",140,y,{align:"right"});d.text("Total",194,y,{align:"right"});
+  d.setFont("helvetica","normal");d.setTextColor(30,30,30);y+=9}
+ head();
+ lines.forEach(function(l){
+  if(y>270){d.addPage();y=20;head()}
+  d.text(l.n,16,y);d.text(pf(l.p),120,y,{align:"right"});d.text(String(l.q),140,y,{align:"right"});d.text(pf(l.p*l.q),194,y,{align:"right"});
+  d.setDrawColor(220,220,220);d.line(14,y+2.5,196,y+2.5);y+=8});
+ if(y>262){d.addPage();y=20}
+ y+=4;d.setFont("helvetica","bold");d.setFontSize(13);d.text("Total : "+pf(total),194,y,{align:"right"});
+ d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(120,120,120);
+ d.text("HF Électrique – "+SHOP_EMAIL,14,288);
+ return d;
+}
+async function checkout(){
+ var msg=document.getElementById("ordmsg"),ids=Object.keys(cart);
+ if(!ids.length){msg.textContent="Votre panier est vide.";return}
+ var c={name:document.getElementById("cname").value.trim(),phone:document.getElementById("cphone").value.trim(),addr:document.getElementById("caddr").value.trim()};
+ if(!c.name||!c.phone||!c.addr){msg.textContent="Veuillez renseigner votre nom, téléphone et adresse.";return}
+ if(!window.jspdf){msg.textContent="Le module PDF n’a pas pu se charger. Vérifiez votre connexion et réessayez.";return}
+
+ var now=new Date();
+ var lines=ids.map(function(id){
+  var p=P.filter(function(x){return x.id==id})[0],q=cart[id];
+  return{id:Number(id),n:p.n,p:p.p,q:q};
+ });
+ var ref="HF-"+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"-"+pad(now.getHours())+pad(now.getMinutes())+pad(now.getSeconds());
+ var date=pad(now.getDate())+"/"+pad(now.getMonth()+1)+"/"+now.getFullYear()+" "+pad(now.getHours())+":"+pad(now.getMinutes());
+
+ // Send only product IDs and quantities. The backend validates prices from its own catalog.
+ msg.textContent="Envoi de votre commande…";
+ var checkoutButton=document.getElementById("checkout");
+ checkoutButton.disabled=true;
+ try{
+  var response=await fetch(ORDER_API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    orderRef:ref,
+    customer:{name:c.name,phone:c.phone,address:c.addr},
+    items:lines.map(function(l){return{id:l.id,quantity:l.q};})
+   })
+  });
+  var result=await response.json().catch(function(){return{}});
+  if(!response.ok){
+   msg.textContent=result.message||"Impossible d’envoyer la commande. Veuillez réessayer.";
+   return;
+  }
+
+  var total=lines.reduce(function(sum,l){return sum+l.p*l.q},0);
+  try{
+   buildPDF(c,lines.map(function(l){return{n:l.n,p:l.p,q:l.q}}),total,ref,date).save("Commande-"+ref+".pdf");
+  }catch(err){
+   console.error(err);
+  }
+
+  msg.textContent="Commande envoyée avec succès ! Nous vous contacterons bientôt.";
+  cart={};
+  renderCart();
+  document.getElementById("cname").value="";
+  document.getElementById("cphone").value="";
+  document.getElementById("caddr").value="";
+ }catch(err){
+  console.error(err);
+  msg.textContent="Impossible de contacter le serveur. Vérifiez que le backend est démarré.";
+ }finally{
+  checkoutButton.disabled=false;
+ }
+}
+function toggle(o){document.getElementById("drawer").classList.toggle("open",o);document.getElementById("veil").classList.toggle("open",o)}
+document.addEventListener("click",function(e){
+ var t=e.target;
+ if(t.dataset.f){filter=t.dataset.f;renderFilters();renderGrid()}
+ if(t.classList.contains("add")){cart[t.dataset.id]=(cart[t.dataset.id]||0)+1;renderCart();toggle(true)}
+ if(t.dataset.a){cart[t.dataset.a]++;renderCart()}
+ if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];renderCart()}
+ var cat=t.closest&&t.closest(".cat");
+ if(cat){filter=cat.dataset.cat;renderFilters();renderGrid();var sh=document.getElementById("shop");if(sh)sh.scrollIntoView()}
+ if(t.id==="openCart"||t.closest&&t.closest("#openCart"))toggle(true);
+ if(t.id==="closeCart"||t.id==="veil")toggle(false);
+ if(t.id==="checkout")checkout();
+});
+
+/* ===== Hero billboard : produits des collections, réglables depuis /admin ===== */
+var HERO={enabled:true,headline:"À la une",collection:"",max_items:6,interval_s:4,animation:"slats",sort_by:"new",
+ show_price:true,show_old_price:true,show_collection:true,show_tag:true,show_image:true};
+var bb={list:[],i:0,timer:null,busy:false,hover:false,n:6};
+var BB_X=24,BB_Y=50,BB_W=252,BB_H=202;
+function bbEl(id){return document.getElementById(id)}
+function bbWrap(t,max,lines){
+ var w=String(t).split(/\s+/),out=[],cur="";
+ for(var k=0;k<w.length;k++){
+  var tryl=cur?cur+" "+w[k]:w[k];
+  if(tryl.length<=max||!cur){cur=tryl}else{out.push(cur);cur=w[k]}
+ }
+ if(cur)out.push(cur);
+ if(out.length>lines){out=out.slice(0,lines);out[lines-1]=out[lines-1].replace(/\s*\S{0,3}$/,"")+"…"}
+ return out.map(function(l){return l.length>max+4?l.slice(0,max+1)+"…":l});
+}
+function bbSlide(p){
+ var h='<rect x="24" y="50" width="252" height="202" fill="#0f0f0f"/>';
+ if(HERO.show_image&&p.i)h+='<image href="'+esc(p.i)+'" x="24" y="50" width="252" height="202" preserveAspectRatio="xMidYMid slice"/>';
+ else h+='<rect x="24" y="50" width="252" height="202" fill="url(#bbglow)"/>'+lamp(p.c).replace('<svg viewBox','<svg x="85" y="72" width="130" height="130" viewBox');
+ h+='<rect x="24" y="50" width="252" height="40" fill="url(#bbtop)"/><rect x="24" y="130" width="252" height="122" fill="url(#bbshade)"/>';
+ if(HERO.headline)h+='<text x="36" y="69" font-size="9" font-weight="600" letter-spacing="2.2" fill="#d4af37" font-family="Inter,sans-serif">'+esc(HERO.headline.toUpperCase())+'</text>';
+ if(HERO.show_tag&&p.t){
+  var tw=Math.round(p.t.length*6.4+18);
+  h+='<rect x="'+(264-tw)+'" y="58" width="'+tw+'" height="18" rx="9" fill="#d4af37"/><text x="'+(264-tw/2)+'" y="70" font-size="10" font-weight="600" text-anchor="middle" fill="#0a0a0a" font-family="Inter,sans-serif">'+esc(p.t)+'</text>';
+ }
+ var lines=bbWrap(p.n,24,2),last=HERO.show_price?222:240,y0=last-(lines.length-1)*18;
+ lines.forEach(function(l,k){h+='<text x="36" y="'+(y0+k*18)+'" font-size="16" font-weight="700" fill="#f4efe4" font-family="\'Playfair Display\',Georgia,serif">'+esc(l)+'</text>'});
+ if(HERO.show_collection&&p.c)h+='<text x="36" y="'+(y0-20)+'" font-size="8.5" letter-spacing="1.6" fill="#e8dfc6" fill-opacity=".85" font-family="Inter,sans-serif">'+esc(p.c.toUpperCase())+'</text>';
+ if(HERO.show_price){
+  h+='<text x="36" y="244" font-size="17" font-weight="600" fill="#d4af37" font-family="Inter,sans-serif">'+esc(money(p.p));
+  if(HERO.show_old_price&&p.o)h+='<tspan dx="8" font-size="11" font-weight="400" fill="#a79f8c" text-decoration="line-through">'+esc(money(p.o))+'</tspan>';
+  h+='</text>';
+ }
+ h+='<circle cx="254" cy="236" r="13" fill="#d4af37"/><path d="M248 236h12m-5-5 5 5-5 5" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+ return h;
+}
+function bbPick(){
+ var l=P.filter(function(x){return !HERO.collection||x.c===HERO.collection});
+ var s=HERO.sort_by;
+ if(s==="price_asc")l.sort(function(a,b){return a.p-b.p});
+ else if(s==="price_desc")l.sort(function(a,b){return b.p-a.p});
+ else if(s==="random"){for(var k=l.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=l[k];l[k]=l[j];l[j]=t}}
+ else l.sort(function(a,b){return b.id-a.id});
+ return l.slice(0,Math.max(1,Math.min(12,Number(HERO.max_items)||6)));
+}
+function bbSetup(){
+ var mode=HERO.animation,N=mode==="slats"?6:1,w=BB_W/N,clips="",strips="",seps="";
+ bb.n=N;
+ for(var k=0;k<N;k++){
+  var x=BB_X+k*w,cx=x+w/2,origin='transform-origin:'+cx+'px 150px;';
+  var base=mode==="slats"?'transform:scaleX(0)':mode==="slide"?'transform:translateX('+BB_W+'px)':'opacity:0';
+  clips+='<clipPath id="bbc'+k+'"><rect x="'+x+'" y="'+BB_Y+'" width="'+w+'" height="'+BB_H+'"/></clipPath>';
+  strips+='<g clip-path="url(#bbc'+k+')"><g class="bbo" style="'+origin+'"><use href="#bbA"/></g><g class="bbn" style="'+origin+base+'"><use href="#bbB"/></g></g>';
+  if(k>0)seps+='<rect x="'+(x-.6)+'" y="'+BB_Y+'" width="1.2" height="'+BB_H+'" fill="#000" fill-opacity=".45"/>';
+ }
+ bbEl("bbclips").innerHTML=clips;bbEl("bbStrips").innerHTML=strips;bbEl("bbSeps").innerHTML=seps;
+}
+function bbDots(){
+ var n=bb.list.length,g=bbEl("bbDots");
+ if(n<2){g.innerHTML="";return}
+ var gap=13,x0=150-(n-1)*gap/2,h="";
+ for(var k=0;k<n;k++)h+='<circle class="bbdot'+(k===bb.i?' on':'')+'" cx="'+(x0+k*gap)+'" cy="262" r="3"/><circle data-i="'+k+'" cx="'+(x0+k*gap)+'" cy="262" r="8" fill="transparent" style="cursor:pointer"/>';
+ g.innerHTML=h;
+}
+function bbMeta(){
+ var p=bb.list[bb.i];if(!p)return;
+ bbEl("billboard").setAttribute("aria-label",(HERO.headline?HERO.headline+" : ":"")+p.n+(HERO.show_price?", "+money(p.p):""));
+ var d=bbEl("bbDots").querySelectorAll(".bbdot");
+ for(var k=0;k<d.length;k++)d[k].classList.toggle("on",k===bb.i);
+}
+function bbSchedule(){
+ clearTimeout(bb.timer);
+ if(bb.list.length<2)return;
+ bb.timer=setTimeout(function(){
+  if(document.hidden||bb.hover||bb.busy){bbSchedule();return}
+  bbGo((bb.i+1)%bb.list.length);
+ },Math.max(2,Number(HERO.interval_s)||4)*1000);
+}
+function bbGo(n){
+ if(bb.busy||n===bb.i||!bb.list[n])return;
+ var A=bbEl("bbA"),B=bbEl("bbB");
+ B.innerHTML=bbSlide(bb.list[n]);
+ var os=document.querySelectorAll("#bbStrips .bbo"),ns=document.querySelectorAll("#bbStrips .bbn");
+ var anims=[];
+ function done(){
+  A.innerHTML=B.innerHTML;
+  anims.forEach(function(a){try{a.cancel()}catch(e){}});
+  bb.i=n;bb.busy=false;bbMeta();bbSchedule();
+ }
+ var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduce||!os[0]||!os[0].animate){done();return}
+ bb.busy=true;clearTimeout(bb.timer);
+ var mode=HERO.animation;
+ for(var k=0;k<os.length;k++){
+  if(mode==="slats"){
+   var d=380,dl=k*90;
+   anims.push(os[k].animate([{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:d,delay:dl,easing:"ease-in",fill:"forwards"}));
+   anims.push(ns[k].animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:d,delay:dl+d,easing:"ease-out",fill:"both"}));
+  }else if(mode==="slide"){
+   anims.push(os[k].animate([{transform:"translateX(0)"},{transform:"translateX(-"+BB_W+"px)"}],{duration:650,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"}));
+   anims.push(ns[k].animate([{transform:"translateX("+BB_W+"px)"},{transform:"translateX(0)"}],{duration:650,easing:"cubic-bezier(.65,0,.35,1)",fill:"both"}));
+  }else{
+   anims.push(os[k].animate([{opacity:1},{opacity:0}],{duration:700,fill:"forwards"}));
+   anims.push(ns[k].animate([{opacity:0},{opacity:1}],{duration:700,fill:"both"}));
+  }
+ }
+ Promise.all(anims.map(function(a){return a.finished})).then(done,done);
+}
+function bbRender(){
+ var svg=bbEl("billboard"),art=bbEl("heroArt");
+ clearTimeout(bb.timer);bb.busy=false;
+ var list=HERO.enabled?bbPick():[];
+ if(!list.length){svg.style.display="none";art.style.display="";return}
+ svg.style.display="";art.style.display="none";
+ bb.list=list;bb.i=0;
+ bbSetup();
+ bbEl("bbA").innerHTML=bbSlide(list[0]);bbEl("bbB").innerHTML="";
+ bbDots();bbMeta();bbSchedule();
+}
+(function(){
+ var svg=bbEl("billboard");
+ function toShop(){
+  var p=bb.list[bb.i];if(!p)return;
+  filter=p.c;renderFilters();renderGrid();location.href="boutique.html#shop";
+ }
+ svg.addEventListener("click",function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.i!==undefined){bbGo(Number(t.dataset.i));return}
+  toShop();
+ });
+ svg.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();toShop()}});
+ svg.addEventListener("mouseenter",function(){bb.hover=true});
+ svg.addEventListener("mouseleave",function(){bb.hover=false});
+ svg.addEventListener("focus",function(){bb.hover=true});
+ svg.addEventListener("blur",function(){bb.hover=false});
+})();
+async function loadHero(h){
+ try{
+  var r=await fetch(SB_URL+"/rest/v1/hero_settings?select=*&id=eq.1",{headers:h});
+  if(r.ok){
+   var a=await r.json(),c=a&&a[0];
+   if(c){
+    ["enabled","show_price","show_old_price","show_collection","show_tag","show_image"].forEach(function(k){if(typeof c[k]==="boolean")HERO[k]=c[k]});
+    HERO.collection=c.collection||"";HERO.headline=c.headline||"";
+    if(c.max_items)HERO.max_items=Number(c.max_items);
+    if(c.interval_s)HERO.interval_s=Number(c.interval_s);
+    if(c.animation)HERO.animation=c.animation;
+    if(c.sort_by)HERO.sort_by=c.sort_by;
+   }
+  }
+ }catch(e){console.error(e)}
+ bbRender();
+}
+/* ===== Accueil : produits en vedette + avis clients (carrousel) ===== */
+function renderHome(){
+ var s=document.getElementById("home-products"),g=document.getElementById("hpgrid");
+ if(!s||!g)return;
+ var list=P.slice(-6).reverse();
+ if(!list.length){s.hidden=true;return}
+ g.innerHTML=list.map(function(x){
+  return '<article class="card"><div class="img">'+(x.t?'<span class="tag">'+esc(x.t)+'</span>':'')+(x.i?'<img src="'+esc(x.i)+'" alt="'+esc(x.n)+'" loading="lazy">':lamp(x.c))+'</div><div class="info"><small>'+esc(x.c)+'</small><h3>'+esc(x.n)+'</h3><div class="row"><span class="price">'+money(x.p)+(x.o?'<s>'+money(x.o)+'</s>':'')+'</span><button class="add" data-id="'+x.id+'">Ajouter</button></div></div></article>';
+ }).join("");
+ s.hidden=false;
+}
+var RV={list:[],pos:1,timer:0,hover:false,raf:0};
+function rvStars(n){n=Math.max(1,Math.min(5,Math.round(Number(n))||5));return '<span class="rv-stars" role="img" aria-label="'+n+' sur 5">'+"\u2605".repeat(n)+'<i>'+"\u2605".repeat(5-n)+'</i></span>'}
+function rvDate(s){try{var d=new Date(s);return isNaN(d)?"":d.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}catch(e){return ""}}
+function rvStep(){var t=document.getElementById("rvtrack"),c=t.firstElementChild;if(!c)return 1;var gap=parseFloat(getComputedStyle(t).columnGap||getComputedStyle(t).gap)||0;return c.offsetWidth+gap}
+function rvIdx(){var t=document.getElementById("rvtrack");return Math.max(0,Math.min(RV.pos-1,Math.round(t.scrollLeft/rvStep())))}
+function rvGo(i){var t=document.getElementById("rvtrack");t.scrollTo({left:i*rvStep()})}
+function rvLayout(){
+ var t=document.getElementById("rvtrack"),ctrl=document.getElementById("rvctrl");
+ if(!t||!RV.list.length)return;
+ var step=rvStep(),per=Math.max(1,Math.round((t.clientWidth+1)/step));
+ RV.pos=Math.max(1,RV.list.length-per+1);
+ ctrl.hidden=RV.pos<2;
+ document.getElementById("rvdots").innerHTML=Array.apply(null,Array(RV.pos)).map(function(_,i){return '<button type="button" class="rv-dot" data-rv="'+i+'" aria-label="Aller à l’avis '+(i+1)+'"></button>'}).join("");
+ rvSync();
+}
+function rvSync(){var i=rvIdx();Array.prototype.forEach.call(document.querySelectorAll("#rvdots .rv-dot"),function(d,k){d.classList.toggle("on",k===i)})}
+function rvNext(dir){var i=rvIdx()+dir;if(i>=RV.pos)i=0;if(i<0)i=RV.pos-1;rvGo(i)}
+function renderReviews(){
+ var sec=document.getElementById("reviews"),t=document.getElementById("rvtrack");
+ if(!sec||!t)return;
+ clearInterval(RV.timer);
+ if(!RV.list.length){sec.hidden=true;return}
+ t.innerHTML=RV.list.map(function(r){
+  var d=rvDate(r.created_at);
+  return '<article class="rv-card">'+rvStars(r.rating)+'<p class="rv-text">'+esc(r.comment)+'</p><div class="rv-by"><span class="rv-av" aria-hidden="true">'+esc(String(r.author||"?").trim().charAt(0).toUpperCase())+'</span><div><b>'+esc(r.author)+'</b>'+(d?'<small>'+esc(d)+'</small>':'')+'</div></div></article>';
+ }).join("");
+ sec.hidden=false;t.scrollLeft=0;
+ rvLayout();
+ if(!window.matchMedia||!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  RV.timer=setInterval(function(){if(!RV.hover&&!document.hidden&&RV.pos>1)rvNext(1)},5500);
+ }
+}
+async function loadReviews(h){
+ try{
+  var r=await fetch(SB_URL+"/rest/v1/reviews?select=*&order=created_at.desc&limit=30",{headers:h});
+  if(!r.ok)throw new Error(r.status);
+  RV.list=await r.json();
+ }catch(e){RV.list=[];console.error(e)} // table missing -> section stays hidden
+ renderReviews();
+}
+(function(){
+ var t=document.getElementById("rvtrack");if(!t)return;
+ t.addEventListener("scroll",function(){cancelAnimationFrame(RV.raf);RV.raf=requestAnimationFrame(rvSync)},{passive:true});
+ var sec=document.getElementById("reviews");
+ sec.addEventListener("mouseenter",function(){RV.hover=true});sec.addEventListener("mouseleave",function(){RV.hover=false});
+ sec.addEventListener("focusin",function(){RV.hover=true});sec.addEventListener("focusout",function(){RV.hover=false});
+ sec.addEventListener("touchstart",function(){RV.hover=true},{passive:true});
+ document.getElementById("rvprev").onclick=function(){rvNext(-1)};
+ document.getElementById("rvnext").onclick=function(){rvNext(1)};
+ document.getElementById("rvdots").addEventListener("click",function(e){var b=e.target.closest("[data-rv]");if(b)rvGo(Number(b.dataset.rv))});
+ t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();rvNext(1)}else if(e.key==="ArrowLeft"){e.preventDefault();rvNext(-1)}});
+ var q=0;window.addEventListener("resize",function(){clearTimeout(q);q=setTimeout(rvLayout,120)});
+})();
+
+
+/* ===== Contact : envoi d'un avis client ===== */
+(function(){
+ var f=document.getElementById("avform");if(!f)return;
+ var msg=document.getElementById("avmsg"),btn=document.getElementById("avsend"),tx=document.getElementById("avtext");
+ function say(t,bad){msg.textContent=t;msg.className=bad?"bad":""}
+ tx.addEventListener("input",function(){document.getElementById("avcount").textContent=tx.value.length});
+ f.addEventListener("submit",async function(e){
+  e.preventDefault();
+  var name=document.getElementById("avname").value.trim(),
+      r=f.querySelector('input[name="avrate"]:checked'),
+      comment=tx.value.trim();
+  if(!name)return say("Veuillez indiquer votre nom.",true);
+  if(!r)return say("Veuillez choisir une note en cliquant sur les étoiles.",true);
+  if(!comment)return say("Veuillez écrire votre avis.",true);
+  try{var last=Number(localStorage.getItem("hf_avis_ts")||0);if(Date.now()-last<60000)return say("Merci, patientez une minute avant d’envoyer un autre avis.",true)}catch(_){}
+  btn.disabled=true;say("Envoi en cours…");
+  try{
+   var res=await fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({author:name,rating:Number(r.value),comment:comment,website:document.getElementById("avhp").value})});
+   if(!res.ok){var j={};try{j=await res.json()}catch(_){}throw new Error(j.message||"Erreur")}
+   try{localStorage.setItem("hf_avis_ts",String(Date.now()))}catch(_){}
+   f.reset();document.getElementById("avcount").textContent="0";
+   say("Merci pour votre avis ! Il apparaît dans « Avis de nos clients » sur la page d’accueil.");
+  }catch(err){say("Impossible d’envoyer votre avis pour le moment. Réessayez plus tard.",true)}
+  btn.disabled=false;
+ });
+})();
+
+async function loadProducts(){
+ var g=document.getElementById("grid");
+ g.innerHTML='<p class="empty" style="grid-column:1/-1">Chargement des produits…</p>';
+ try{
+  var h={apikey:SB_KEY};if(SB_KEY.indexOf("eyJ")===0)h.Authorization="Bearer "+SB_KEY;
+  var res=await Promise.all([
+   fetch(SB_URL+"/rest/v1/collections?select=*&order=id",{headers:h}).then(function(x){return x.ok?x.json():null}).catch(function(){return null}),
+   fetch(SB_URL+"/rest/v1/products?select=*&active=eq.true&order=id",{headers:h})
+  ]);
+  var r=res[1];
+  if(!r.ok)throw new Error(r.status);
+  var rows=await r.json();
+  if(res[0]){C=res[0];renderCats()} // if the collections table is missing, the static cards stay
+  P=rows.map(function(x){return{id:x.id,n:x.name,c:x.category,p:Number(x.price),o:x.old_price?Number(x.old_price):0,t:x.tag||"",d:x.description||"",i:x.image_url||""}});
+  if(filter!=="Tous"&&!P.some(function(x){return x.c===filter}))filter="Tous";
+  renderFilters();renderGrid();renderHome();
+  loadHero(h);loadReviews(h);
+  if(!P.length)g.innerHTML='<p class="empty" style="grid-column:1/-1">Aucun produit pour le moment.</p>';
+ }catch(err){console.error(err);g.innerHTML='<p class="empty" style="grid-column:1/-1">Impossible de charger les produits. Réessayez plus tard.</p>'}
+}
+
+/* ===== Cover Flow (Produits phares) : ressort + glisser + clavier ===== */
+var cf={n:0,target:0,pos:0,vel:0,raf:0,last:0,stage:null,cards:[],cw:280,w:1000,lastFilter:null,drag:null,moved:false,wheelT:0,ready:false};
+var cfReduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function cfClamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function cfOff(){cf.n=0;cf.cards=[];cf.stage=null;if(cf.raf){cancelAnimationFrame(cf.raf);cf.raf=0}document.getElementById("cfctrl").hidden=true}
+function cfMeasure(){
+ if(!cf.stage)return;
+ var c=cf.cards;
+ c.forEach(function(el){el.style.height=""});
+ var h=0;c.forEach(function(el){h=Math.max(h,el.offsetHeight)});
+ c.forEach(function(el){el.style.height=h+"px"});
+ cf.stage.style.height=(h+64)+"px";
+ cf.cw=c[0].offsetWidth;cf.w=cf.stage.clientWidth;
+}
+function cfApply(){
+ var mob=cf.w<640,cw=cf.cw;
+ var A=cw*(mob?.56:.6),B=cw*(mob?.16:.3),rot=mob?52:56,zs=mob?80:120;
+ for(var i=0;i<cf.cards.length;i++){
+  var el=cf.cards[i],d=i-cf.pos,ad=Math.abs(d),s=d<0?-1:1,m=Math.min(ad,1);
+  if(ad>4){el.style.visibility="hidden";continue}
+  var x=s*(m*A+Math.max(ad-1,0)*B);
+  var z=90*(1-m)-m*zs*.5-Math.max(ad-1,0)*zs*.6;
+  var ry=-s*m*rot;
+  var op=ad<2.4?1:cfClamp(1-(ad-2.4)/1.4,0,1);
+  el.style.visibility="";
+  el.style.transform="translate3d("+x.toFixed(1)+"px,0,"+z.toFixed(1)+"px) rotateY("+ry.toFixed(2)+"deg)";
+  el.style.opacity=op.toFixed(3);
+  el.style.filter="brightness("+(1-.55*m).toFixed(3)+")";
+  el.style.zIndex=1000-Math.round(ad*100);
+ }
+}
+function cfTick(t){
+ var dt=Math.min((t-cf.last)/1000,.032);cf.last=t;
+ if(!cf.drag){var a=(cf.target-cf.pos)*170-cf.vel*26;cf.vel+=a*dt;cf.pos+=cf.vel*dt}
+ cfApply();
+ if(cf.drag||Math.abs(cf.target-cf.pos)>.0005||Math.abs(cf.vel)>.001){cf.raf=requestAnimationFrame(cfTick)}
+ else{cf.pos=cf.target;cf.vel=0;cfApply();cf.raf=0}
+}
+function cfKick(){if(cfReduce){cf.pos=cf.target;cf.vel=0;cfApply();return}if(!cf.raf){cf.last=performance.now();cf.raf=requestAnimationFrame(cfTick)}}
+function cfUI(){
+ cf.cards.forEach(function(el,i){
+  var on=i===cf.target;el.classList.toggle("is-active",on);
+  if(on)el.setAttribute("aria-current","true");else el.removeAttribute("aria-current");
+  var b=el.querySelector("button");if(b)b.tabIndex=on?0:-1;
+ });
+ document.getElementById("cfcount").textContent=(cf.target+1)+" / "+cf.n;
+ document.getElementById("cfprev").disabled=cf.target<=0;
+ document.getElementById("cfnext").disabled=cf.target>=cf.n-1;
+}
+function cfGo(i){cf.target=cfClamp(Math.round(i),0,cf.n-1);cfUI();cfKick()}
+function cfInit(n){
+ cf.stage=document.getElementById("cfstage");
+ cf.cards=[].slice.call(cf.stage.querySelectorAll(".card"));
+ cf.n=n;cf.vel=0;
+ var fresh=cf.lastFilter!==filter||!cf.ready;
+ cf.lastFilter=filter;cf.ready=true;
+ if(fresh){cf.target=n>=3?Math.floor((n-1)/2):0;cf.pos=cfReduce?cf.target:cf.target-2.2}
+ else{cf.target=cfClamp(cf.target,0,n-1);cf.pos=cf.target}
+ document.getElementById("cfctrl").hidden=n<2;
+ cfMeasure();cfUI();cfApply();cfKick();
+ var st=cf.stage;
+ st.addEventListener("dragstart",function(e){e.preventDefault()});
+ st.addEventListener("pointerdown",function(e){
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  cf.moved=false;
+  cf.drag={x:e.clientX,p:cf.pos,lx:e.clientX,lt:performance.now(),v:0,id:e.pointerId,cap:false};
+ });
+ st.addEventListener("pointermove",function(e){
+  var d=cf.drag;if(!d||d.id!==e.pointerId)return;
+  var dx=e.clientX-d.x;
+  if(!d.cap&&Math.abs(dx)>6){d.cap=true;cf.moved=true;st.classList.add("drag");try{st.setPointerCapture(e.pointerId)}catch(_){}}
+  if(!d.cap)return;
+  var now=performance.now(),dt=Math.max(now-d.lt,1);
+  d.v=.8*d.v+.2*((e.clientX-d.lx)/dt);d.lx=e.clientX;d.lt=now;
+  cf.pos=cfClamp(d.p-dx/(cf.cw*.55),-.35,cf.n-.65);
+  cfApply();
+ });
+ function end(e){
+  var d=cf.drag;if(!d||d.id!==e.pointerId)return;
+  cf.drag=null;st.classList.remove("drag");
+  if(d.cap){
+   var flick=-d.v*1000/(cf.cw*.55)*.18; // cartes/s -> inertie
+   cfGo(cf.pos+flick);
+  }
+ }
+ st.addEventListener("pointerup",end);st.addEventListener("pointercancel",end);
+ // clic sur une carte latérale = la mettre au centre (sans déclencher "Ajouter")
+ st.addEventListener("click",function(e){
+  if(cf.moved){e.preventDefault();e.stopPropagation();cf.moved=false;return}
+  var el=e.target.closest&&e.target.closest(".card");
+  var i=cf.cards.indexOf(el);
+  if(i>-1&&i!==cf.target){e.preventDefault();e.stopPropagation();cfGo(i)}
+ },true);
+ st.addEventListener("keydown",function(e){
+  if(e.target!==st)return;
+  if(e.key==="ArrowLeft"){e.preventDefault();cfGo(cf.target-1)}
+  else if(e.key==="ArrowRight"){e.preventDefault();cfGo(cf.target+1)}
+  else if(e.key==="Home"){e.preventDefault();cfGo(0)}
+  else if(e.key==="End"){e.preventDefault();cfGo(cf.n-1)}
+ });
+ st.addEventListener("wheel",function(e){
+  if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return; // le défilement vertical de la page reste normal
+  e.preventDefault();
+  var t=Date.now();if(t-cf.wheelT<260)return;cf.wheelT=t;
+  cfGo(cf.target+(e.deltaX>0?1:-1));
+ },{passive:false});
+}
+document.getElementById("cfprev").addEventListener("click",function(){cfGo(cf.target-1)});
+document.getElementById("cfnext").addEventListener("click",function(){cfGo(cf.target+1)});
+(function(){var q=0;function re(){cancelAnimationFrame(q);q=requestAnimationFrame(function(){if(cf.stage){cfMeasure();cfApply()}})}
+ window.addEventListener("resize",re);window.addEventListener("load",re)})();
+
+renderFilters();renderCart();loadProducts();
+</script>
+
+<script>
+/* ===== Administration : script isolé (ne touche pas au code de la boutique) ===== */
+(function(){
+var SB_JS="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+var db=null,booted=false,products=[],cols=[],editing=null,editingCol=null;
+var $=function(i){return document.getElementById("bo-"+i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return Number(n).toLocaleString("fr-FR")+" TND"}
+function say(t,bad){var m=$("msg");m.textContent=t;m.className=bad?"bo-bad":""}
+function num(v){v=String(v).trim().replace(",",".");return v===""?null:Number(v)}
+
+// --- routing: /admin shows the admin view, anything else shows the shop
+function isAdmin(){return /^\/admin\/?$/.test(location.pathname)||location.hash==="#admin"}
+function route(){
+  if(location.hash==="#admin"){try{history.replaceState(null,"","/admin")}catch(e){}} // old links -> /admin
+  var on=isAdmin();
+  document.body.classList.toggle("is-admin",on);
+  if(on)document.title="Administration – HF Électrique";
+  window.scrollTo(0,0);
+  if(on)boot().catch(fail);
+}
+function leave(){
+  location.href="index.html";return;
+  route();
+  if(typeof window.loadProducts==="function")window.loadProducts(); // refresh the shop with the latest changes
+}
+window.addEventListener("popstate",route);
+window.addEventListener("hashchange",route);
+
+// --- the Supabase library is only downloaded when the admin view is opened
+function loadLib(){return new Promise(function(ok,ko){
+  if(window.supabase)return ok();
+  var s=document.createElement("script");s.src=SB_JS;s.onload=ok;s.onerror=function(){ko(new Error("lib"))};document.head.appendChild(s);
+})}
+function fail(e){console.error(e);if(window.hfDiag)window.hfDiag("Erreur : "+((e&&e.message)||e))}
+function show(session){$("login").hidden=!!session;$("app").hidden=!session;if(session)load().catch(fail)}
+async function boot(){
+  if(booted)return;booted=true;
+  $("login").hidden=false;
+  try{await loadLib()}catch(e){booted=false;$("lmsg").textContent="Impossible de charger le module d’administration. Vérifiez votre connexion.";return}
+  db=window.supabase.createClient(SB_URL,SB_KEY);
+  var r=await db.auth.getSession();show(r.data.session);
+}
+
+// The ID "hfelectrique" is a shortcut for the admin email created in Supabase
+function loginEmail(v){v=v.trim();return v.toLowerCase()==="hfelectrique"?"gritlialaeddine@gmail.com":v}
+$("loginForm").onsubmit=async function(e){
+  e.preventDefault();$("lmsg").textContent="";
+  if(!db){$("lmsg").textContent="Module non chargé, rechargez la page.";return}
+  var r=await db.auth.signInWithPassword({email:loginEmail($("email").value),password:$("pass").value});
+  if(r.error){$("lmsg").textContent="Identifiant ou mot de passe incorrect.";return}
+  $("pass").value="";show(r.data.session);
+};
+$("logout").onclick=async function(){await db.auth.signOut();show(null)};
+$("back1").onclick=leave;$("back2").onclick=leave;
+
+async function load(){
+  var rc=await db.from("collections").select("*").order("id");
+  if(rc.error){
+    cols=[];
+    var m="Table « collections » introuvable ou illisible : exécutez supabase_setup.sql dans Supabase. ("+rc.error.message+")";
+    say(m,true);sayC(m,true);
+  }else cols=rc.data;
+  var r=await db.from("products").select("*").order("id");
+  if(r.error){say("Impossible de charger les produits : "+r.error.message,true);return}
+  products=r.data;renderList();renderCols();fillSelect();
+  fillHcol();await loadHero();await loadRv();
+}
+
+// --- bannière d'accueil (table hero_settings, une seule ligne id=1)
+var heroLoaded=false;
+function sayH(t,bad){var m=$("hmsg");m.textContent=t;m.className=bad?"bo-bad":""}
+function fillHcol(sel){
+  var s=$("hcol"),cur=sel!==undefined?sel:s.value;
+  var names=cols.map(function(c){return c.name});
+  if(cur&&names.indexOf(cur)<0)names.push(cur);
+  s.innerHTML='<option value="">Toutes les collections</option>'+names.map(function(n){return'<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join("");
+  s.value=cur||"";
+}
+function fillHero(c){
+  c=c||{};
+  function b(k){return c[k]===undefined||c[k]===null?true:!!c[k]}
+  $("hen").checked=b("enabled");$("himg").checked=b("show_image");$("hcname").checked=b("show_collection");
+  $("hprice").checked=b("show_price");$("hold").checked=b("show_old_price");$("htag").checked=b("show_tag");
+  $("hhead").value=c.id?(c.headline||""):"À la une";
+  fillHcol(c.collection||"");
+  $("hmax").value=c.max_items||6;$("hint").value=c.interval_s||4;
+  $("hanim").value=c.animation||"slats";$("hsort").value=c.sort_by||"new";
+}
+async function loadHero(){
+  if(heroLoaded)return;
+  var r=await db.from("hero_settings").select("*").eq("id",1).maybeSingle();
+  if(r.error){sayH("Table « hero_settings » introuvable : exécutez supabase_setup.sql dans Supabase. ("+r.error.message+")",true);return}
+  fillHero(r.data);heroLoaded=true;
+}
+$("hform").onsubmit=async function(e){
+  e.preventDefault();
+  var btn=$("hsave");btn.disabled=true;sayH("Enregistrement…");
+  try{
+    var mx=Math.round(Number($("hmax").value)),iv=Number(String($("hint").value).replace(",","."));
+    if(!isFinite(mx)||mx<1||mx>12)throw new Error("Le nombre de produits doit être entre 1 et 12.");
+    if(!isFinite(iv)||iv<2||iv>30)throw new Error("La durée doit être entre 2 et 30 secondes.");
+    var row={id:1,enabled:$("hen").checked,headline:$("hhead").value.trim()||null,collection:$("hcol").value||null,
+      max_items:mx,interval_s:iv,animation:$("hanim").value,sort_by:$("hsort").value,
+      show_image:$("himg").checked,show_collection:$("hcname").checked,show_price:$("hprice").checked,
+      show_old_price:$("hold").checked,show_tag:$("htag").checked,updated_at:new Date().toISOString()};
+    var r=await db.from("hero_settings").upsert(row);
+    if(r.error)throw r.error;
+    heroLoaded=true;sayH("Enregistré. La boutique affichera ces réglages au prochain chargement.");
+  }catch(err){sayH("Erreur : "+(err.message||err),true)}
+  finally{btn.disabled=false}
+};
+
+// --- avis clients (table reviews) : ajouter / supprimer
+var reviews=[];
+function sayR(t,bad){var m=$("rmsg");m.textContent=t;m.className=bad?"bo-bad":""}
+function starsTxt(n){n=Math.max(1,Math.min(5,Number(n)||5));return "\u2605".repeat(n)+"\u2606".repeat(5-n)}
+async function loadRv(){
+  var r=await db.from("reviews").select("*").order("created_at",{ascending:false});
+  if(r.error){reviews=[];renderRv();sayR("Table « reviews » introuvable : exécutez supabase_setup.sql dans Supabase. ("+r.error.message+")",true);return}
+  reviews=r.data;renderRv();
+}
+function renderRv(){
+  $("rcount").textContent=reviews.length;
+  $("rlist").innerHTML=reviews.map(function(v){
+    var d=v.created_at?new Date(v.created_at).toLocaleDateString("fr-FR"):"";
+    return'<div class="bo-item"><div class="bo-meta"><b>'+esc(v.author)+'</b><small><span class="bo-stars">'+starsTxt(v.rating)+'</span>'+(d?' · '+esc(d):'')+'</small><small class="bo-wrapt">'+esc(v.comment)+'</small></div>'+
+      '<div class="bo-acts"><button class="bo-ghost bo-sm bo-del" data-act="rdel" data-id="'+v.id+'">Supprimer</button></div></div>';
+  }).join("")||'<p style="color:var(--muted)">Aucun avis. Ajoutez le premier avec le formulaire.</p>';
+}
+$("rlist").onclick=async function(e){
+  var b=e.target.closest("button");if(!b||b.dataset.act!=="rdel")return;
+  var v=reviews.filter(function(x){return x.id==b.dataset.id})[0];if(!v)return;
+  if(!confirm("Supprimer l’avis de « "+v.author+" » définitivement ?"))return;
+  var d=await db.from("reviews").delete().eq("id",v.id);
+  if(d.error)sayR("Erreur : "+d.error.message,true);else{sayR("Avis supprimé.");loadRv()}
+};
+$("rform").onsubmit=async function(e){
+  e.preventDefault();
+  var btn=$("rsave");btn.disabled=true;sayR("Enregistrement…");
+  try{
+    var author=$("rname").value.trim().replace(/\s+/g," "),comment=$("rtext").value.trim(),rating=Number($("rrate").value);
+    if(!author)throw new Error("Le nom est obligatoire.");
+    if(!comment)throw new Error("L’avis est obligatoire.");
+    var r=await db.from("reviews").insert({author:author,rating:rating,comment:comment});
+    if(r.error)throw r.error;
+    $("rform").reset();$("rrate").value="5";sayR("Avis ajouté.");await loadRv();
+  }catch(err){sayR("Erreur : "+(err.message||err),true)}
+  finally{btn.disabled=false}
+};
+
+// --- tabs
+function showTab(t){
+  $("panelP").hidden=t!=="p";$("panelC").hidden=t!=="c";$("panelH").hidden=t!=="h";$("panelR").hidden=t!=="r";
+  $("tabP").classList.toggle("on",t==="p");$("tabC").classList.toggle("on",t==="c");$("tabH").classList.toggle("on",t==="h");$("tabR").classList.toggle("on",t==="r");
+  window.scrollTo(0,0);
+}
+$("tabH").onclick=function(){showTab("h")};
+$("tabR").onclick=function(){showTab("r")};
+$("tabP").onclick=function(){showTab("p")};
+$("tabC").onclick=function(){showTab("c")};
+$("gocol").onclick=function(){showTab("c")};
+
+// --- collection choice in the product form
+function fillSelect(sel){
+  var s=$("cat"),cur=sel!==undefined?sel:s.value;
+  var names=cols.map(function(c){return c.name});
+  if(cur&&names.indexOf(cur)<0)names.push(cur);
+  s.innerHTML='<option value="">— Choisir —</option>'+names.map(function(n){return'<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join("");
+  s.value=cur||"";
+}
+
+// --- collections: list, add, edit, delete
+function sayC(t,bad){var m=$("cmsg");m.textContent=t;m.className=bad?"bo-bad":""}
+function renderCols(){
+  $("ccount").textContent=cols.length;
+  var n={};products.forEach(function(p){n[p.category]=(n[p.category]||0)+1});
+  $("clist").innerHTML=cols.map(function(c){
+    var k=n[c.name]||0;
+    return'<div class="bo-item"><div class="bo-meta"><b>'+esc(c.name)+'</b><small>'+k+' produit'+(k>1?'s':'')+'</small>'+
+      (c.description?'<small class="bo-desc">'+esc(c.description)+'</small>':'')+'</div>'+
+      '<div class="bo-acts"><button class="bo-ghost bo-sm" data-act="cedit" data-id="'+c.id+'">Modifier</button>'+
+      '<button class="bo-ghost bo-sm bo-del" data-act="cdel" data-id="'+c.id+'">Supprimer</button></div></div>';
+  }).join("")||'<p style="color:var(--muted)">Aucune collection. Ajoutez la première avec le formulaire.</p>';
+}
+function resetCForm(){editingCol=null;$("cform").reset();$("cftitle").textContent="Ajouter une collection";$("csave").textContent="Ajouter la collection";$("ccancel").hidden=true}
+$("ccancel").onclick=function(){resetCForm();sayC("")};
+
+$("clist").onclick=async function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var c=cols.filter(function(x){return x.id==b.dataset.id})[0];if(!c)return;
+  if(b.dataset.act==="cedit"){
+    editingCol=c;$("cftitle").textContent="Modifier la collection";$("csave").textContent="Enregistrer les modifications";$("ccancel").hidden=false;
+    $("cname").value=c.name;$("cdesc").value=c.description||"";sayC("");window.scrollTo({top:0,behavior:"smooth"});
+  }else if(b.dataset.act==="cdel"){
+    var k=products.filter(function(p){return p.category===c.name}).length;
+    if(k>0){alert("Impossible de supprimer « "+c.name+" » : elle contient encore "+k+" produit"+(k>1?"s":"")+".\n\nDéplacez-les vers une autre collection (onglet Produits > Modifier) ou supprimez-les, puis réessayez.");return}
+    if(!confirm("Supprimer la collection « "+c.name+" » définitivement ?"))return;
+    var d=await db.from("collections").delete().eq("id",c.id);
+    if(d.error)sayC(d.error.code==="23503"?"Cette collection contient encore des produits.":"Erreur : "+d.error.message,true);
+    else{sayC("Collection supprimée.");if(editingCol&&editingCol.id===c.id)resetCForm();load()}
+  }
+};
+
+$("cform").onsubmit=async function(e){
+  e.preventDefault();
+  var btn=$("csave");btn.disabled=true;sayC("Enregistrement…");
+  try{
+    var name=$("cname").value.trim().replace(/\s+/g," "),desc=$("cdesc").value.trim();
+    if(!name)throw new Error("Le nom est obligatoire.");
+    var dup=cols.some(function(c){return c.name.toLowerCase()===name.toLowerCase()&&(!editingCol||c.id!==editingCol.id)});
+    if(dup)throw new Error("Une collection porte déjà ce nom.");
+    var row={name:name,description:desc||null};
+    var r=editingCol?await db.from("collections").update(row).eq("id",editingCol.id):await db.from("collections").insert(row);
+    if(r.error)throw r.error;
+    var was=!!editingCol,oldName=was?editingCol.name:null,renamed=was&&oldName!==name;
+    var curCat=$("cat").value;
+    resetCForm();sayC(was?"Collection modifiée."+(renamed?" Ses produits ont été mis à jour.":""):"Collection ajoutée.");
+    await load();
+    if(renamed){
+      if(editing&&editing.category===oldName)editing.category=name;
+      if(curCat===oldName)fillSelect(name);
+    }
+  }catch(err){sayC("Erreur : "+(err.message||err),true)}
+  finally{btn.disabled=false}
+};
+
+function renderList(){
+  $("count").textContent=products.length;
+  $("list").innerHTML=products.map(function(p){
+    var img=p.image_url?'<img src="'+esc(p.image_url)+'" alt="">':'<div class="bo-ph"></div>';
+    return'<div class="bo-item">'+img+'<div class="bo-meta"><b>'+esc(p.name)+'</b><small>'+esc(p.category)+' · '+money(p.price)+(p.active?'':' · <span class="bo-off">masqué</span>')+'</small></div>'+
+      '<div class="bo-acts"><button class="bo-ghost bo-sm" data-act="edit" data-id="'+p.id+'">Modifier</button>'+
+      '<button class="bo-ghost bo-sm" data-act="toggle" data-id="'+p.id+'">'+(p.active?'Masquer':'Afficher')+'</button>'+
+      '<button class="bo-ghost bo-sm bo-del" data-act="del" data-id="'+p.id+'">Supprimer</button></div></div>';
+  }).join("")||'<p style="color:var(--muted)">Aucun produit. Ajoutez le premier avec le formulaire.</p>';
+}
+
+$("list").onclick=async function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var p=products.filter(function(x){return x.id==b.dataset.id})[0];if(!p)return;
+  if(b.dataset.act==="edit"){
+    editing=p;$("ftitle").textContent="Modifier le produit";$("save").textContent="Enregistrer les modifications";$("cancel").hidden=false;
+    $("name").value=p.name;$("desc").value=p.description||"";$("price").value=p.price;$("old").value=p.old_price||"";
+    fillSelect(p.category);$("tag").value=p.tag||"";$("active").checked=p.active;$("file").value="";
+    setPrev(p.image_url);say("");window.scrollTo({top:0,behavior:"smooth"});
+  }else if(b.dataset.act==="toggle"){
+    var r=await db.from("products").update({active:!p.active}).eq("id",p.id);
+    if(r.error)say("Erreur : "+r.error.message,true);else{say(p.active?"Produit masqué.":"Produit affiché.");load()}
+  }else if(b.dataset.act==="del"){
+    if(!confirm("Supprimer « "+p.name+" » définitivement ?"))return;
+    var d=await db.from("products").delete().eq("id",p.id);
+    if(d.error)say("Erreur : "+d.error.message,true);else{say("Produit supprimé.");if(editing&&editing.id===p.id)resetForm();load()}
+  }
+};
+
+function setPrev(url){var i=$("prev");if(url){i.src=url;i.style.display="block"}else{i.removeAttribute("src");i.style.display="none"}}
+$("file").onchange=function(){var f=this.files[0];if(f)setPrev(URL.createObjectURL(f))};
+function resetForm(){editing=null;$("pform").reset();$("active").checked=true;setPrev(null);
+  $("ftitle").textContent="Ajouter un produit";$("save").textContent="Ajouter le produit";$("cancel").hidden=true}
+$("cancel").onclick=function(){resetForm();say("")};
+
+// Shrink big photos (max 1000 px) so the shop stays fast
+function resize(file){return new Promise(function(ok,ko){
+  var img=new Image();
+  img.onload=function(){
+    var k=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement("canvas");
+    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    c.toBlob(function(b){b?ok(b):ko(new Error("Photo illisible"))},"image/jpeg",.85);
+  };
+  img.onerror=function(){ko(new Error("Photo illisible"))};
+  img.src=URL.createObjectURL(file);
+})}
+
+$("pform").onsubmit=async function(e){
+  e.preventDefault();
+  var btn=$("save");btn.disabled=true;say("Enregistrement…");
+  try{
+    var price=num($("price").value),old=num($("old").value);
+    if(price===null||!isFinite(price)||price<0)throw new Error("Prix invalide.");
+    if(old!==null&&(!isFinite(old)||old<0))throw new Error("Ancien prix invalide.");
+    var url=editing?editing.image_url:null,f=$("file").files[0];
+    if(f){
+      var blob=await resize(f),path="p-"+Date.now()+".jpg";
+      var up=await db.storage.from("product-images").upload(path,blob,{contentType:"image/jpeg",cacheControl:"31536000"});
+      if(up.error)throw up.error;
+      url=db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+    }
+    var row={name:$("name").value.trim(),description:$("desc").value.trim()||null,category:$("cat").value.trim(),
+      tag:$("tag").value.trim()||null,price:price,old_price:old,image_url:url,active:$("active").checked};
+    var r=editing?await db.from("products").update(row).eq("id",editing.id):await db.from("products").insert(row);
+    if(r.error)throw r.error;
+    var wasEdit=!!editing;resetForm();say(wasEdit?"Produit modifié.":"Produit ajouté.");await load();
+  }catch(err){say("Erreur : "+(err.message||err),true)}
+  finally{btn.disabled=false}
+};
+
+route();
+})();
+</script>
+</body>
+</html>
