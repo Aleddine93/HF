@@ -203,6 +203,9 @@ transition:border-color .25s,box-shadow .35s;box-shadow:0 22px 40px -22px rgba(0
 @media(max-width:980px){.rv-card{flex-basis:calc((100% - 20px)/2)}}
 @media(max-width:620px){.rv-card{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.rv-track{scroll-behavior:auto}}
+.cartbtn b.bump{animation:cartbump .45s ease}
+@keyframes cartbump{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.cartbtn b.bump{animation:none}}
 /* ===== Contact : formulaire d'avis ===== */
 .av-box{margin-top:60px;scroll-margin-top:90px}
 .av-form{display:grid;gap:14px;max-width:640px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
@@ -683,7 +686,9 @@ function toggle(o){document.getElementById("drawer").classList.toggle("open",o);
 document.addEventListener("click",function(e){
  var t=e.target;
  if(t.dataset.f){filter=t.dataset.f;renderFilters();renderGrid()}
- if(t.classList.contains("add")){cart[t.dataset.id]=(cart[t.dataset.id]||0)+1;renderCart();toggle(true)}
+ if(t.classList.contains("add")){cart[t.dataset.id]=(cart[t.dataset.id]||0)+1;renderCart();
+  var cb=document.getElementById("count");if(cb){cb.classList.remove("bump");void cb.offsetWidth;cb.classList.add("bump")}
+  if(!t.dataset.lbl){t.dataset.lbl=t.textContent}t.textContent="Ajouté ✓";clearTimeout(t._ft);t._ft=setTimeout(function(){t.textContent=t.dataset.lbl},1200)}
  if(t.dataset.a){cart[t.dataset.a]++;renderCart()}
  if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];renderCart()}
  var cat=t.closest&&t.closest(".cat");
